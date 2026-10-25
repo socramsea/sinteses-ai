@@ -63,7 +63,7 @@ def _reference_as_data_uri(image_url: str) -> str:
 class VideoProvider(ABC):
     @abstractmethod
     def generate(self, prompt: str, image_url: str | None, duration_s: float,
-                 work_dir: str = ".work/clips") -> str:
+                 work_dir: str = ".work/clips", aspect_ratio: str = "16:9") -> str:
         ...
 
 
@@ -153,7 +153,7 @@ class FalProvider(VideoProvider):
         raise RuntimeError(f"download falhou apos 3 tentativas: {last_err}")
 
     def generate(self, prompt: str, image_url: str | None, duration_s: float,
-                 work_dir: str = ".work/clips") -> str:
+                 work_dir: str = ".work/clips", aspect_ratio: str = "16:9") -> str:
         model = settings.fal_model_i2v if image_url else settings.fal_model_t2v
         if not model:
             raise RuntimeError("slug do modelo fal não configurado (FAL_MODEL_*)")
@@ -166,9 +166,11 @@ class FalProvider(VideoProvider):
         if "veo3" in model.lower():
             payload.update({
                 "generate_audio": False,
-                "aspect_ratio": "16:9",
+                "aspect_ratio": aspect_ratio,
                 "resolution": "1080p",
             })
+        elif aspect_ratio != "16:9" and not image_url:
+            payload["aspect_ratio"] = aspect_ratio
         sub = self._submit(model, payload)
         video_url = self._poll(sub["status_url"], sub["response_url"])
         return self._download(video_url, work_dir)

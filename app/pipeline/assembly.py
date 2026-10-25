@@ -26,8 +26,27 @@ def _disclosure_clip(size: tuple, duration: float):
         .with_position(("center", size[1] - 48))
 
 
+def _ad_layers(ad_overlays, durations: list[float], size: tuple, out_path: str) -> list:
+    """Camadas PNG com o texto do anúncio, cada uma durante a sua cena."""
+    if not ad_overlays:
+        return []
+    from moviepy import ImageClip
+    from app.pipeline import overlay
+    layers, t = [], 0.0
+    for i, (spec, dur) in enumerate(zip(ad_overlays, durations)):
+        if spec:
+            spec = overlay.AdOverlay.model_validate(spec)
+        if spec and spec.has_content():
+            png = overlay.render(spec, str(Path(out_path).parent / f"ad_{i}.png"), size)
+            layers.append(ImageClip(png).with_start(t).with_duration(dur))
+        t += dur
+    return layers
+
+
 def assemble(clip_paths: list[str], vo_path: str, source_credits: list[str],
-             out_path: str, size=(1920, 1080)) -> str:
+             out_path: str, size=(1920, 1080), ad_overlays: list | None = None) -> str:
+    """`ad_overlays`: um item por clipe (AdOverlay/dict/None). Textos do anúncio
+    são desenhados por app.pipeline.overlay e entram durante a cena do clipe."""
     from moviepy import AudioFileClip, CompositeVideoClip, VideoFileClip, concatenate_videoclips
     Path(out_path).parent.mkdir(parents=True, exist_ok=True)
     clips = [VideoFileClip(p).resized(size) for p in clip_paths]
@@ -39,8 +58,10 @@ def assemble(clip_paths: list[str], vo_path: str, source_credits: list[str],
         vo = AudioFileClip(vo_path)
         base = base.with_audio(vo)
 
-    disclosure = _disclosure_clip(size, base.duration)
-    final = CompositeVideoClip([base, disclosure])
+    layers = [base]
+    layers += _ad_layers(ad_overlays, [c.duration for c in clips], size, out_path)
+    layers.append(_disclosure_clip(size, base.duration))
+    final = CompositeVideoClip(layers)
     final.write_videofile(
         out_path, fps=30, codec="libx264",
         audio=has_audio,

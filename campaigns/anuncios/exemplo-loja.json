@@ -1,0 +1,21 @@
+{
+  "topic": "Anúncio totem - Loja Exemplo (teste)",
+  "categoria": "varejo",
+  "cenas": [
+    {
+      "visual": "Fachada de uma loja de roupas em galeria comercial brasileira, luz suave de fim de tarde, câmera lenta avançando em direção à entrada, lente 35mm, cores quentes.",
+      "segundos": 4,
+      "ad": {"headline": "Loja Exemplo", "subheadline": "Moda para todos os dias"}
+    },
+    {
+      "visual": "Interior elegante da loja, araras organizadas, luz quente, câmera deslizando lateralmente em plano médio, profundidade rasa, ambiente acolhedor.",
+      "segundos": 4,
+      "ad": {"offer": "Leve 2, pague 1 em camisetas", "price": "R$ 59"}
+    },
+    {
+      "visual": "Close de mãos tocando tecidos coloridos dobrados sobre uma bancada de madeira, câmera lenta, macro 50mm, luz natural difusa.",
+      "segundos": 4,
+      "ad": {"cta": "Venha nos visitar", "info": "Galeria Central, loja 7 · Seg a Sáb, 10h às 20h"}
+    }
+  ]
+}

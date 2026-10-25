@@ -3,6 +3,8 @@ import hashlib
 import json
 from pydantic import BaseModel, Field
 
+from app.pipeline.overlay import AdOverlay
+
 
 class Scene(BaseModel):
     """Cena pronta para o modo criativo (marketing). Alimenta o scene_director
@@ -15,6 +17,8 @@ class Scene(BaseModel):
         description="Sobreposição na montagem (ex.: tela do app, logo, legenda)")
     narration: str | None = Field(None,
         description="Texto de narração desta cena (opcional)")
+    ad: AdOverlay | None = Field(None,
+        description="Textos do anúncio desenhados por nós (título, oferta, preço, CTA)")
 
 
 class JobRequest(BaseModel):
@@ -35,6 +39,9 @@ class JobRequest(BaseModel):
         # campanhas com o mesmo prompt visual, mas VO/duração/overlay diferentes,
         # colidiam e podiam reutilizar um job antigo incorretamente.
         scenes = [scene.model_dump(mode="json") for scene in self.scenes or []]
+        for s in scenes:  # campo novo: não altera o id de jobs que não usam `ad`
+            if s.get("ad") is None:
+                s.pop("ad", None)
         payload = {
             "mode": self.mode,
             "topic": self.topic,

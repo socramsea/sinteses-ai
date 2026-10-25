@@ -113,6 +113,8 @@ def _run_creative(job: Job) -> None:
     """Modo marketing: cenas prontas (job.scenes), sem pesquisa nem fonte factual.
     Mantém disclosure de IA. Reaproveita geração/narração/montagem/export."""
     log.info("job %s: MODO CRIATIVO (marketing)", job.job_id)
+    # só 9:16 => anúncio vertical nativo (geração, master e textos em 1080x1920)
+    vertical = list(job.formats) == ["9:16"]
 
     # 1-2. roteiro sintético a partir das cenas prontas (sem research/fonte)
     if not job.artifacts.get("script"):
@@ -138,7 +140,8 @@ def _run_creative(job: Job) -> None:
                            "image_url": sc.get("image_url") if isinstance(sc, dict) else None,
                            "negative_prompt": sc.get("negative_prompt") if isinstance(sc, dict) else None,
                            "seed": sc.get("seed") if isinstance(sc, dict) else None,
-                           "scene_id": sc.get("scene_id", "") if isinstance(sc, dict) else ""})
+                           "scene_id": sc.get("scene_id", "") if isinstance(sc, dict) else "",
+                           "ad": sc.get("ad") if isinstance(sc, dict) else None})
     if not scene_list:
         raise ValueError("mode='creative' exige job.scenes (nenhuma cena recebida)")
 
@@ -168,9 +171,10 @@ def _run_creative(job: Job) -> None:
                 if job.artifacts.get("campaign_id") == "retoma-dev-real-pilot":
                     raise RuntimeError("cena criativa Retoma sem image_url: fallback T2V proibido")
                 # Filmes criativos legados continuam usando o adaptador antigo.
+                kw = {"aspect_ratio": "9:16"} if vertical else {}
                 clips.append(provider.generate(sc["prompt"], image_url=None,
                                                duration_s=sc["duration_s"],
-                                               work_dir=f"{WORK}/{job.job_id}/clips"))
+                                               work_dir=f"{WORK}/{job.job_id}/clips", **kw))
                 job.artifacts["clips"] = clips
                 save(job)
                 continue
@@ -209,7 +213,13 @@ def _run_creative(job: Job) -> None:
         set_stage(job, Stage.ASSEMBLING)
         overlays = [sc.get("overlay") for sc in scene_list if sc.get("overlay")]
         job.artifacts["overlays"] = overlays  # assembly.py pode consumir isso para sobrepor a tela do app/logo
-        master = assembly.assemble(clips, vo_path, [], f"{WORK}/{job.job_id}/master.mp4")
+        master_path = f"{WORK}/{job.job_id}/master.mp4"
+        if vertical:
+            # anúncio de totem: master NATIVO 1080x1920 (sem recorte do 16:9)
+            master = assembly.assemble(clips, vo_path, [], master_path, size=(1080, 1920),
+                                       ad_overlays=[sc.get("ad") for sc in scene_list])
+        else:
+            master = assembly.assemble(clips, vo_path, [], master_path)
         job.artifacts["master"] = master
         save(job)
     master = job.artifacts["master"]
