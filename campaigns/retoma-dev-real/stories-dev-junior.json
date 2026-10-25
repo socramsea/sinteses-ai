@@ -1,0 +1,86 @@
+{
+  "campaign_id": "retoma-dev-junior-contexto-stories-v1",
+  "brand": "Retoma",
+  "format": "story",
+  "aspect_ratio": "9:16",
+  "audience": "desenvolvedores juniores e pessoas em início de carreira em software",
+  "objective": "mostrar que a principal dor do dev júnior é falta de contexto confiável, não falta de inteligência",
+  "promise": "Retome o trabalho com clareza, sem começar do zero",
+  "status": "spec_only_pending_approval",
+  "provider_calls_allowed": false,
+  "stories": [
+    {
+      "id": "story-01",
+      "duration_s": 5,
+      "role": "hook",
+      "visual": "Lia diante de uma tela com arquivos abstratos, enquadramento central seguro",
+      "narration": "Você é dev júnior. Abre o projeto e não sabe por onde começar.",
+      "overlay": "Você abriu o projeto. E agora?",
+      "source_scene": "shared_lia_hook"
+    },
+    {
+      "id": "story-02",
+      "duration_s": 6,
+      "role": "problem",
+      "visual": "Linhas e cartões de arquivos espalhados, sem texto gerado pelo modelo",
+      "narration": "O problema não é só escrever código. É entender o que já aconteceu.",
+      "overlay": "Arquivos alterados. Contexto perdido.",
+      "source_scene": "ep1_git_status"
+    },
+    {
+      "id": "story-03",
+      "duration_s": 6,
+      "role": "tension",
+      "visual": "Lia hesita diante de uma mensagem não enviada, luz contida",
+      "narration": "Você pergunta ou tenta descobrir tudo sozinho?",
+      "overlay": "Perguntar parece arriscado.",
+      "source_scene": "ep2_agent_without_state"
+    },
+    {
+      "id": "story-04",
+      "duration_s": 7,
+      "role": "ai_risk",
+      "visual": "Cartão de solução abstrata quase alinhado, um detalhe permanece fora do lugar",
+      "narration": "A IA entregou uma solução. Mas ela está quase certa.",
+      "overlay": "Quase certo ainda dá trabalho.",
+      "source_scene": "ep1_explain"
+    },
+    {
+      "id": "story-05",
+      "duration_s": 7,
+      "role": "solution",
+      "visual": "Cartões de tarefa, limite e próxima ação se alinham ao lado de Lia",
+      "narration": "Com o estado registrado, você sabe o que foi feito, o que falta e por quê.",
+      "overlay": "Contexto. Limites. Próximo passo.",
+      "source_scene": "ep2_context"
+    },
+    {
+      "id": "story-06",
+      "duration_s": 6,
+      "role": "cta",
+      "visual": "Lia retorna à mesma mesa; um marcador coral indica a próxima ação",
+      "narration": "Você não precisa começar do zero. Retome com clareza.",
+      "overlay": "Retome o trabalho sem começar do zero.",
+      "cta": "Conte à Retoma onde você parou.",
+      "disclosure": "Lia é uma personagem digital da Retoma.",
+      "source_scene": "shared_endcard"
+    }
+  ],
+  "total_duration_s": 37,
+  "production_rules": {
+    "generated_text": false,
+    "overlays_post_production": true,
+    "audio": "narration_plus_one_shared_track",
+    "reuse_shared_scenes": true,
+    "human_approval_required": true,
+    "max_budget_brl": 40.0
+  },
+  "validation": [
+    "cada Story em 1080x1920 e 9:16",
+    "texto de overlay legível em tela de celular",
+    "narração sincronizada",
+    "disclosure presente no CTA",
+    "nenhum texto gerado pelo provider",
+    "custo previsto e realizado registrados"
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "retoma-dev-real-pilot",
+  "series": {
+    "name": "Mente Operacional na Era da IA",
+    "type": "educational_series",
+    "must_not_be_called": "curso",
+    "language": "pt-BR"
+  },
+  "positioning": {
+    "promise": "Reduzir a desorientação operacional do desenvolvedor antes que ela vire um erro no código, no Git ou no deploy.",
+    "signature": "Seu projeto lembra. Você continua.",
+    "character_intro": "Lia, personagem digital da Retoma.",
+    "ai_disclosure": "Lia é uma personagem digital da Retoma. Conteúdo visual gerado por IA.",
+    "ethical_limits": [
+      "Lia nunca afirma experiência profissional humana.",
+      "Lia nunca diz que viveu pessoalmente uma situação.",
+      "Nenhum relato individual é apresentado como frequência global."
+    ]
+  },
+  "format": {
+    "primary": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "caption_safe_zone": true
+  },
+  "character": {
+    "name": "Lia",
+    "role": "personagem digital da Retoma e revisora de estado operacional",
+    "ambassador_asset": "assets/retoma/ambassador.json",
+    "visual_reference": "assets/retoma/lia-reference-black-symbol-v2.png",
+    "symbol_reference": "assets/retoma/retoma-symbol-square.png",
+    "continuity": "Mesma face, cabelo, idade visual, camiseta preta, símbolo geométrico no peito esquerdo e proporções em todos os episódios."
+  },
+  "voice": {
+    "name": "Bela",
+    "config_asset": "assets/retoma/ambassador.json",
+    "plan": "Voz íntima, segura e acessível; 135–155 palavras por minuto; pausa após perguntas; sem alegar experiência pessoal.",
+    "output_format": "aac-stereo-48khz"
+  },
+  "world": {
+    "name": "Sala de Continuidade",
+    "reference": "assets/retoma/lia-reference-black-symbol-v2.png",
+    "continuity": "Parede Ink, mesa de madeira escura, luz Paper, divisórias Mist e um marcador Current; terminal textual aplicado deterministicamente em pós-produção."
+  },
+  "brand": {
+    "palette": {"ink": "#102D2A", "paper": "#F5F1E7", "current": "#FF6258", "mist": "#AAA8BA"},
+    "sound_identity": {
+      "motif": "três notas descendentes não resolvidas durante a desorientação",
+      "resolution": "pulso Current curto seguido de nota quente resolvida ao revelar o próximo passo",
+      "bed": "hum discreto de sala técnica, piano esparso e cordas graves; sem voz ou médios ocupados",
+      "effects": ["tecla isolada", "pulso de terminal", "transição de estado", "silêncio antes da evidência"]
+    }
+  },
+  "beta10": {
+    "cta": "Candidate-se ao Beta 10.",
+    "destination": "https://129.212.147.66/get",
+    "central_call": "Procuramos 10 desenvolvedores para tentar quebrar a Retoma.",
+    "truths": [
+      "beta privado e gratuito",
+      "projeto preparado pela Retoma",
+      "duas sessões separadas por pelo menos 24 horas",
+      "nenhuma necessidade de compartilhar código confidencial",
+      "experiência registrada pelo GitHub"
+    ]
+  },
+  "providers": [
+    {"id": "video", "name": "fal.ai", "purpose": "image-to-video", "model_source": "fal-ai/veo3.1/fast/image-to-video", "pricing_source": "campaigns/retoma-dev-real/pricing.json", "unit": "second", "configured_amount": 0.1, "currency": "USD", "calibrated": true, "calibration_note": null},
+    {"id": "voice", "name": "fal.ai MiniMax", "purpose": "voz Bela", "model_source": "fal-ai/minimax/speech-02-hd", "pricing_source": "campaigns/retoma-dev-real/pricing.json", "unit": "1000_characters", "configured_amount": 0.1, "currency": "USD", "calibrated": true, "calibration_note": null},
+    {"id": "music", "name": "fal.ai Stable Audio", "purpose": "trilha e assinatura sonora", "model_source": "fal-ai/stable-audio-25/text-to-audio", "pricing_source": "campaigns/retoma-dev-real/pricing.json", "unit": "audio", "configured_amount": 0.2, "currency": "USD", "calibrated": true, "calibration_note": null},
+    {"id": "post", "name": "local FFmpeg/Pillow", "purpose": "montagem, overlays, legendas e derivados", "model_source": "scripts/render_retoma_campaign.py", "pricing_source": "local", "unit": "campaign", "configured_amount": 0.0, "currency": "BRL", "calibrated": true, "calibration_note": null}
+  ],
+  "contingency": {"percent": 15.0, "confirmed": true, "note": "Margem operacional configurável, aplicada separadamente ao subtotal."},
+  "scenes": [
+    {"id": "shared_lia_hook", "reuse_group": "lia_direct", "duration_s": 4, "shared": true, "kind": "character", "visual_prompt": "Vertical 9:16 medium portrait of Lia in the Sala de Continuidade, exact face and black Retoma-symbol T-shirt from reference, looking directly at camera, calm authority, restrained movement, no generated text, center-safe.", "overlay_plan": "Título do episódio em Paper; selo PERSONAGEM DIGITAL.", "audio_plan": "Silêncio de 150 ms, voz Bela, primeira nota do motivo.", "required_assets": ["lia", "room"]},
+    {"id": "shared_terminal_state", "reuse_group": "terminal_state", "duration_s": 4, "shared": true, "kind": "demonstration", "visual_prompt": "Over-shoulder cinematic view of Lia at the same desk, terminal area blank and unreadable for deterministic post-production, Ink/Paper/Mist lighting, no logos or text generated by model.", "overlay_plan": "Captura real de terminal e comando aplicada em pós.", "audio_plan": "Tecla isolada e hum baixo.", "required_assets": ["lia", "room"]},
+    {"id": "shared_evidence", "reuse_group": "evidence", "duration_s": 4, "shared": true, "kind": "evidence", "visual_prompt": "Macro cinematic shot in the Sala de Continuidade: Lia compares two evidence cards with abstract marks, coral marker stops at the verified card, no readable generated text.", "overlay_plan": "FATO → HIPÓTESE → EVIDÊNCIA em tipografia determinística.", "audio_plan": "Pulso de transição de estado.", "required_assets": ["lia", "room"]},
+    {"id": "shared_endcard", "reuse_group": "endcard", "duration_s": 4, "shared": true, "kind": "endcard", "visual_prompt": "Quiet graphic view of the same Sala de Continuidade with Paper pool of light and Current marker, generous negative space, no generated logo or text.", "overlay_plan": "Assinatura, disclosure e CTA específico do episódio.", "audio_plan": "Pulso Current e nota resolvida.", "required_assets": ["room", "symbol"]},
+    {"id": "ep1_git_status", "reuse_group": null, "duration_s": 4, "shared": false, "kind": "situation", "visual_prompt": "Lia returns to the same developer desk and sees many changed-file rows represented only as abstract light bars, slight hesitation, vertical cinematic framing, no readable text.", "overlay_plan": "Captura real: git status com 14 arquivos preparados.", "audio_plan": "Motivo descendente e ruído curto de terminal.", "required_assets": ["lia", "room"]},
+    {"id": "ep1_explain", "reuse_group": null, "duration_s": 4, "shared": false, "kind": "demonstration", "visual_prompt": "Lia deliberately traces links between an abstract file change, a decision card and an evidence card in the same room, coral current line connects them, no readable text.", "overlay_plan": "retoma status; retoma explain; estado do Git.", "audio_plan": "Camadas se alinham, motivo começa a resolver.", "required_assets": ["lia", "room"]},
+    {"id": "ep2_agent_without_state", "reuse_group": null, "duration_s": 4, "shared": false, "kind": "situation", "visual_prompt": "Multiple abstract AI session panes illuminate unrelated areas of the same studio while Lia watches, visual fragmentation, no readable UI or brand text.", "overlay_plan": "NOVO CHAT ≠ ESTADO DA TAREFA.", "audio_plan": "Três notificações desalinhadas.", "required_assets": ["lia", "room"]},
+    {"id": "ep2_context", "reuse_group": null, "duration_s": 4, "shared": false, "kind": "demonstration", "visual_prompt": "A compact stack of task, limit and verification cards aligns beside Lia in the same room, one coral marker identifies the active next step, cinematic realism.", "overlay_plan": "retoma context --for codex; estado + limites + critério.", "audio_plan": "Ruído disperso fecha em um pulso.", "required_assets": ["lia", "room"]},
+    {"id": "ep2_verify", "reuse_group": null, "duration_s": 4, "shared": false, "kind": "demonstration", "visual_prompt": "Lia observes a verification indicator transition from unresolved Mist to verified Paper and Current in the same studio, restrained expression, no generated text.", "overlay_plan": "retoma verify; comando + resultado esperado + evidência.", "audio_plan": "Nota resolvida curta.", "required_assets": ["lia", "room"]},
+    {"id": "ep3_close_project", "reuse_group": null, "duration_s": 4, "shared": false, "kind": "situation", "visual_prompt": "Lia closes the laptop and turns off the Paper desk lamp in the Sala de Continuidade, leaving the coral marker visible, deliberate end-of-session action.", "overlay_plan": "SESSÃO 1 • retoma capture.", "audio_plan": "Clique do laptop e motivo suspenso.", "required_assets": ["lia", "room"]},
+    {"id": "ep3_time_passage", "reuse_group": null, "duration_s": 4, "shared": false, "kind": "transition", "visual_prompt": "Locked vertical shot of the same Sala de Continuidade passing from night to next-day morning, all objects retain exact positions, cinematic time passage.", "overlay_plan": "PELO MENOS 24 HORAS.", "audio_plan": "Hum atravessa a transição, sem resolução.", "required_assets": ["room"]},
+    {"id": "ep3_next", "reuse_group": null, "duration_s": 4, "shared": false, "kind": "demonstration", "visual_prompt": "Lia returns next morning to the exact same desk; the coral marker illuminates only the next actionable position, calm recognition, same face and wardrobe.", "overlay_plan": "retoma next; SESSÃO 2 • retome sem ajuda.", "audio_plan": "Pulso Current e resolução da assinatura.", "required_assets": ["lia", "room"]}
+  ],
+  "episodes": [
+    {
+      "id": "ep01-14-arquivos",
+      "title": "14 arquivos alterados. Explique por quê.",
+      "hook": "14 arquivos alterados. Explique por quê.",
+      "principle": "git status mostra o que mudou, mas não preserva sozinho intenção, tentativas e decisões.",
+      "source_refs": ["S17", "S21"],
+      "scene_ids": ["shared_lia_hook", "ep1_git_status", "shared_terminal_state", "ep1_explain", "shared_evidence", "shared_endcard"],
+      "commands": ["git status", "retoma status", "retoma explain"],
+      "narration": ["Quatorze arquivos alterados. Explique por quê.", "O Git mostra o estado dos arquivos.", "Não mostra qual hipótese você testou, o que foi acidente ou por que parou.", "Uma mente operacional liga cada mudança à tarefa, à decisão e à evidência.", "O que mudou é evidência. O porquê precisa sobreviver.", "Qual arquivo você investigaria primeiro? Seu projeto lembra. Você continua."],
+      "cta": "Comente qual arquivo você investigaria primeiro.",
+      "thumbnail": "14 ARQUIVOS. POR QUÊ?",
+      "instagram_caption": "Você abriu o projeto e o git status mostrou 14 arquivos alterados. O Git preserva mudanças; não preserva sozinho a hipótese, as tentativas descartadas e a decisão. Neste episódio, Lia — personagem digital da Retoma — mostra como ligar estado do Git, tarefa e evidência. Qual arquivo você investigaria primeiro? Fontes: S17 e S21 do livro de fontes da campanha. Imagens geradas por IA.",
+      "linkedin_text": "git status é uma excelente evidência do estado do repositório. Mas um diff não explica sozinho intenção, tentativa ou decisão. Engenharia operacional começa quando ligamos mudança, objetivo e verificação. Lia é uma personagem digital da Retoma. Este conteúdo integra a série Mente Operacional na Era da IA.",
+      "output_manifest": "out/retoma-dev-real/manifests/ep01-14-arquivos.json"
+    },
+    {
+      "id": "ep02-continuar-de-qual-estado",
+      "title": "Você pediu para a IA continuar. Continuar de qual estado?",
+      "hook": "Você pediu para a IA continuar. Continuar de qual estado?",
+      "principle": "Uma IA sem estado, limites e critério de verificação pode acelerar a direção errada.",
+      "source_refs": ["S08", "S14", "S15"],
+      "scene_ids": ["shared_lia_hook", "ep2_agent_without_state", "shared_terminal_state", "ep2_context", "shared_evidence", "ep2_verify", "shared_endcard"],
+      "commands": ["retoma context --for codex", "retoma verify"],
+      "narration": ["Você pediu para a IA continuar. Continuar de qual estado?", "Um repositório contém código, não necessariamente a tarefa ativa.", "Sem limites e critério, uma resposta convincente ainda pode seguir a direção errada.", "Orquestre: entregue estado, objetivo, risco e próximo passo.", "Contexto útil é selecionado e verificável.", "A conclusão só existe quando a evidência passa.", "No próximo episódio: seu contexto pertence ao chat ou ao projeto?"],
+      "cta": "Salve e acompanhe o próximo episódio.",
+      "thumbnail": "CONTINUAR DE QUAL ESTADO?",
+      "instagram_caption": "Dar acesso ao repositório não é o mesmo que fornecer estado operacional. A IA precisa saber tarefa ativa, limites, riscos e como provar conclusão. Lia é uma personagem digital da Retoma. Demonstração planejada: retoma context --for codex e retoma verify. Fontes: JetBrains 2025 e relatos individuais S14/S15, identificados como relatos. Imagens geradas por IA.",
+      "linkedin_text": "Agentes podem produzir rapidamente sobre uma premissa incompleta. O papel do desenvolvedor muda de pedir código para fornecer estado, limites, ferramentas e critérios de verificação. Isso é orquestração com responsabilidade, não delegação cega.",
+      "output_manifest": "out/retoma-dev-real/manifests/ep02-continuar-de-qual-estado.json"
+    },
+    {
+      "id": "ep03-amanha-sem-ajuda",
+      "title": "Feche este projeto agora. Amanhã você continuaria sem ajuda?",
+      "hook": "Feche este projeto agora. Amanhã você continuaria sem ajuda?",
+      "principle": "Continuidade precisa sobreviver à interrupção e não depender da memória do desenvolvedor.",
+      "source_refs": ["S10"],
+      "scene_ids": ["shared_lia_hook", "ep3_close_project", "shared_terminal_state", "ep3_time_passage", "shared_evidence", "ep3_next", "shared_endcard"],
+      "commands": ["retoma capture", "retoma next"],
+      "narration": ["Feche este projeto agora. Amanhã você continuaria sem ajuda?", "No Beta 10, a primeira sessão termina com uma tarefa em andamento.", "O estado é capturado antes da interrupção.", "Depois de pelo menos vinte e quatro horas, você volta ao mesmo projeto preparado.", "Vamos observar ajuda consultada, tempo e tentativas repetidas.", "O próximo passo precisa sobreviver à sua memória.", "Candidate-se ao Beta 10. Seu projeto lembra. Você continua."],
+      "cta": "Candidate-se ao Beta 10.",
+      "thumbnail": "AMANHÃ, SEM AJUDA?",
+      "instagram_caption": "Feche o projeto. Volte depois de pelo menos 24 horas. Você consegue continuar sem ajuda e sem repetir tentativas? É isso que queremos investigar no Beta 10: privado, gratuito, em projeto preparado pela Retoma e sem código confidencial. A experiência será registrada pelo GitHub. Candidate-se: https://129.212.147.66/get. Lia é uma personagem digital da Retoma. Imagens geradas por IA.",
+      "linkedin_text": "Continuidade operacional precisa sobreviver à interrupção. O Beta 10 observará uma retomada real em duas sessões separadas por pelo menos 24 horas, usando um projeto preparado e sem código confidencial. Estamos procurando evidência, não confirmação de marketing. Candidate-se: https://129.212.147.66/get",
+      "output_manifest": "out/retoma-dev-real/manifests/ep03-amanha-sem-ajuda.json"
+    }
+  ],
+  "assembly": {
+    "master_format": "9:16",
+    "scene_reuse": "Cada scene_id é gerado uma única vez por fingerprint; episódios referenciam o mesmo artefato aprovado.",
+    "timeline": "Cena de 4 s por bloco; narração por cena; overlays e terminal entram localmente; áudio final normalizado em AAC estéreo 48 kHz.",
+    "captions": "Legendas queimadas em Paper sobre scrim Ink, máximo duas linhas, comandos em fonte monoespaçada.",
+    "thumbnail": "Frame de Lia ou terminal real, título curto, símbolo exato aplicado deterministicamente.",
+    "outputs": ["master_9x16.mp4", "captions.srt", "thumbnail.jpg", "instagram.txt", "linkedin.txt", "manifest.json"]
+  }
+}

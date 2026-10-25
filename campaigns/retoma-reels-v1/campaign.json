@@ -1,0 +1,71 @@
+{
+  "campaign": "Retoma Reels v1 — Beta 10",
+  "format": "9:16",
+  "resolution": "1080x1920",
+  "duration_seconds": 24,
+  "disclosure": "Imagens geradas por IA",
+  "destination": "https://129.212.147.66/get",
+  "cues": [
+    {
+      "start": 0,
+      "end": 4,
+      "layout": "hook",
+      "headline": "VOLTOU AO PROJETO E NÃO SABE ONDE PAROU?",
+      "subheadline": "O problema começa antes do código."
+    },
+    {
+      "start": 4,
+      "end": 8,
+      "layout": "risk",
+      "headline": "A DÚVIDA VIRA ERRO.",
+      "subheadline": "código  •  Git  •  deploy"
+    },
+    {
+      "start": 8,
+      "end": 12,
+      "layout": "terminal",
+      "headline": "$ retoma status",
+      "lines": [
+        "Tarefa atual: login",
+        "Evidência: teste falhou",
+        "→ Próximo: validar token"
+      ]
+    },
+    {
+      "start": 12,
+      "end": 16,
+      "layout": "evidence",
+      "headline": "CONTINUIDADE POR EVIDÊNCIAS",
+      "lines": [
+        "Tarefa atual",
+        "Decisões preservadas",
+        "Evidências verificáveis",
+        "Próximo passo acionável"
+      ]
+    },
+    {
+      "start": 16,
+      "end": 20,
+      "layout": "beta",
+      "headline": "10 VAGAS",
+      "subheadline": "TESTE A RETOMA EM UM PROJETO PREPARADO"
+    },
+    {
+      "start": 20,
+      "end": 24,
+      "layout": "end",
+      "headline": "Seu projeto lembra.",
+      "subheadline": "Você continua.",
+      "cta": "129.212.147.66/get"
+    }
+  ],
+  "instagram_caption": "Você volta a um projeto depois de algumas horas ou dias e perde tempo tentando descobrir onde parou? A Retoma preserva tarefa, decisões, evidências, riscos e o próximo passo — antes que a desorientação vire erro no código, no Git ou no deploy. Estamos selecionando 10 desenvolvedores para um beta privado e gratuito, em um projeto preparado pela Retoma. Candidate-se pelo link da bio.",
+  "hashtags": [
+    "#Retoma",
+    "#DesenvolvimentoDeSoftware",
+    "#Programação",
+    "#DevJunior",
+    "#Git",
+    "#FerramentasDev"
+  ]
+}

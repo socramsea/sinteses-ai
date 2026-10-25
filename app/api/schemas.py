@@ -1,5 +1,6 @@
 from __future__ import annotations
 import hashlib
+import json
 from pydantic import BaseModel, Field
 
 
@@ -30,12 +31,21 @@ class JobRequest(BaseModel):
         description="Mantém disclosure de IA (sempre recomendado)")
 
     def idempotency_id(self) -> str:
-        scene_sig = ""
-        if self.scenes:
-            joined = "||".join(s.visual_prompt for s in self.scenes)
-            scene_sig = "|" + hashlib.sha256(joined.encode()).hexdigest()[:8]
-        raw = (f"{self.mode}|{self.topic}|{self.lang}|"
-               f"{','.join(sorted(self.formats))}{scene_sig}").encode()
+        # A assinatura inclui tudo que muda o resultado ou o custo. Antes, duas
+        # campanhas com o mesmo prompt visual, mas VO/duração/overlay diferentes,
+        # colidiam e podiam reutilizar um job antigo incorretamente.
+        scenes = [scene.model_dump(mode="json") for scene in self.scenes or []]
+        payload = {
+            "mode": self.mode,
+            "topic": self.topic,
+            "lang": self.lang,
+            "formats": sorted(self.formats),
+            "scenes": scenes,
+            "disclosure": self.disclosure,
+        }
+        raw = json.dumps(
+            payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+        ).encode()
         return hashlib.sha256(raw).hexdigest()[:16]
 
 
