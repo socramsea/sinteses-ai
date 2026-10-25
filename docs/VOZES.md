@@ -1,4 +1,11 @@
 # Vozes do estúdio (MiniMax via fal.ai)
+- EMBAIXADORA RETOMA: **Bela**, voz oficial da Lia em todas as campanhas.
+  - amostra: `out/vozes-design2/Bela-apresenta.mp3`
+  - perfil: `embaixadora`
+  - voice ID: `ttv-voice-2026071207181826-s42lgYmp`
+  - correspondência confirmada localmente por assinatura acústica contra as três amostras.
+  - direção: íntima, segura e cinematográfica; autoridade sem tom professoral.
+  - fonte canônica da identidade: `assets/retoma/ambassador.json`
 - NARRADORA "Vera" (narradora de filmes de marcas premium):
   ID_NOVO_AQUI
 - CETICA (apresentadora de podcast): resgatar com rid 019f535f-146a-74b1-8fed-5e07adecdb01

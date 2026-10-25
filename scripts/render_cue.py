@@ -209,7 +209,9 @@ def main() -> None:
     r = subprocess.run(
         ["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(bruto),
          "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
-         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", str(destino)],
+         # -ar explicito: o loudnorm processa a 192kHz e, sem isso, o stream sai
+         # no teto do AAC (96kHz). Fora do padrao pra video social.
+         "-c:v", "copy", "-c:a", "aac", "-ar", "48000", "-b:a", "192k", str(destino)],
         capture_output=True, text=True)
     if r.returncode != 0:
         print(f"loudnorm falhou, mantendo o bruto:\n{r.stderr[:400]}")

@@ -14,7 +14,7 @@ from app.config import settings
 from app.core import budget
 from app.core.state import Job, Stage, set_stage, save
 from app.pipeline import assembly, compliance, export, geo, narration, research, scenes
-from app.pipeline.video_provider import get_provider
+from app.pipeline.video_provider import VideoRequest, get_provider
 
 log = logging.getLogger("orchestrator")
 WORK = ".work"
@@ -134,7 +134,11 @@ def _run_creative(job: Job) -> None:
         na = sc.get("narration") if isinstance(sc, dict) else getattr(sc, "narration", None)
         ov = sc.get("overlay") if isinstance(sc, dict) else getattr(sc, "overlay", None)
         scene_list.append({"kind": "creative", "idx": i, "prompt": vp,
-                           "duration_s": du, "narration": na, "overlay": ov})
+                           "duration_s": du, "narration": na, "overlay": ov,
+                           "image_url": sc.get("image_url") if isinstance(sc, dict) else None,
+                           "negative_prompt": sc.get("negative_prompt") if isinstance(sc, dict) else None,
+                           "seed": sc.get("seed") if isinstance(sc, dict) else None,
+                           "scene_id": sc.get("scene_id", "") if isinstance(sc, dict) else ""})
     if not scene_list:
         raise ValueError("mode='creative' exige job.scenes (nenhuma cena recebida)")
 
@@ -159,9 +163,24 @@ def _run_creative(job: Job) -> None:
         provider = get_provider()
         log.info("job %s: gerando clips %d..%d", job.job_id, len(clips), len(scene_list) - 1)
         for sc in scene_list[len(clips):]:
-            clips.append(provider.generate(sc["prompt"], image_url=None,
-                                           duration_s=sc["duration_s"],
-                                           work_dir=f"{WORK}/{job.job_id}/clips"))
+            image_url = sc.get("image_url")
+            if not image_url:
+                if job.artifacts.get("campaign_id") == "retoma-dev-real-pilot":
+                    raise RuntimeError("cena criativa Retoma sem image_url: fallback T2V proibido")
+                # Filmes criativos legados continuam usando o adaptador antigo.
+                clips.append(provider.generate(sc["prompt"], image_url=None,
+                                               duration_s=sc["duration_s"],
+                                               work_dir=f"{WORK}/{job.job_id}/clips"))
+                job.artifacts["clips"] = clips
+                save(job)
+                continue
+            request = VideoRequest(
+                prompt=sc["prompt"], image_url=image_url,
+                aspect_ratio="9:16", resolution="1080p", duration="4s",
+                generate_audio=False, negative_prompt=sc.get("negative_prompt"),
+                seed=sc.get("seed"), scene_id=sc.get("scene_id", ""), job_id=job.job_id,
+            )
+            clips.append(provider.generate_i2v(request, work_dir=f"{WORK}/{job.job_id}/clips"))
             job.artifacts["clips"] = clips
             save(job)
     else:

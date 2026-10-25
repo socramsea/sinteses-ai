@@ -1,0 +1,18 @@
+{
+  "disclosure": "Imagens geradas por IA",
+  "cues": [
+    {"start": 0, "end": 4, "kicker": "BETA 10", "headline": "PROCURAMOS 10 DEVS", "body": "para tentar quebrar a Retoma"},
+    {"start": 4, "end": 8, "kicker": "O PROBLEMA", "headline": "VOLTOU AO CÓDIGO?", "body": "Horas ou dias depois, onde você parou?"},
+    {"start": 8, "end": 12, "kicker": "DESORIENTAÇÃO", "headline": "A TENTATIVA SE REPETE", "body": "A dúvida começa a virar erro."},
+    {"start": 12, "end": 16, "kicker": "CONTEXTO", "headline": "VOCÊ NÃO PERDEU O CÓDIGO.", "body": "Perdeu o contexto."},
+    {"start": 16, "end": 20, "kicker": "PROTOCOLO", "headline": "PROJETO PREPARADO", "body": "pela Retoma • beta privado e gratuito"},
+    {"start": 20, "end": 24, "kicker": "SESSÃO 1", "headline": "EXECUTE UMA TAREFA", "body": "em um ambiente controlado"},
+    {"start": 24, "end": 28, "kicker": "INTERVALO", "headline": "PELO MENOS 24 HORAS", "body": "longe do projeto"},
+    {"start": 28, "end": 32, "kicker": "SESSÃO 2", "headline": "RETOME SEM AJUDA", "body": "e sem repetir tentativas"},
+    {"start": 32, "end": 36, "kicker": "PRIVACIDADE", "headline": "SEM CÓDIGO CONFIDENCIAL", "body": "a experiência é registrada pelo GitHub"},
+    {"start": 36, "end": 40, "kicker": "EVIDÊNCIAS", "headline": "README • TEMPO • TENTATIVAS", "body": "e contexto operacional para uma IA"},
+    {"start": 40, "end": 44, "kicker": "NÃO É UMA VENDA", "headline": "QUEREMOS VALIDAR", "body": "se a Retoma realmente funciona"},
+    {"start": 44, "end": 48, "kicker": "10 VAGAS", "headline": "CANDIDATE-SE AO BETA 10", "body": "129.212.147.66/get", "endcard": true}
+  ],
+  "caption": "Procuramos 10 desenvolvedores para tentar quebrar a Retoma. O Beta 10 é um teste privado e gratuito para verificar se a Retoma realmente permite voltar a um projeto sem ajuda e sem repetir tentativas. Você trabalhará em um projeto preparado pela Retoma em duas sessões separadas por pelo menos 24 horas. Queremos verificar se você consegue retomar sem consultar o README, gastar menos tempo tentando descobrir onde parou, evitar repetir tentativas que já falharam e gerar contexto operacional para uma IA continuar o trabalho. Você não precisa fornecer código confidencial. A experiência será registrada pelo GitHub. Candidate-se ao Beta 10: https://129.212.147.66/get — Seu projeto lembra. Você continua."
+}

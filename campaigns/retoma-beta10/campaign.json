@@ -1,0 +1,135 @@
+{
+  "campaign": "Retoma — Beta 10",
+  "concept": "Você não perdeu o código. Perdeu o contexto.",
+  "signature": "Seu projeto lembra. Você continua.",
+  "destination": "https://129.212.147.66/get",
+  "objective": "Selecionar desenvolvedores para validar se a Retoma permite voltar a um projeto sem ajuda e sem repetir tentativas; não vender o produto.",
+  "central_call": "Procuramos 10 desenvolvedores para tentar quebrar a Retoma.",
+  "offer": "Beta privado e gratuito, limitado a 10 participantes.",
+  "ambassador_asset": "assets/retoma/ambassador.json",
+  "format": "16:9-safe-for-9:16",
+  "palette": {
+    "ink": "#102D2A",
+    "paper": "#F5F1E7",
+    "current": "#FF6258",
+    "mist": "#AAA8BA"
+  },
+  "avatar": {
+    "name": "Lia",
+    "voice": "Bela",
+    "continuity": "Brazilian woman software developer, 32 years old, shoulder-length dark wavy hair, warm brown skin, oval face, fitted matte black crew-neck T-shirt with only the exact four-part Retoma symbol small on the wearer's left chest and no RETOMA wordmark, black trousers, no jacket, no jewelry, same face, hair, wardrobe, symbol geometry, scale and placement in every shot"
+  },
+  "world": {
+    "name": "Sala de Continuidade",
+    "continuity": "a distinctive cinematic developer studio with deep ink-green walls, one long dark wood desk, paper-white practical lamp, mist-lilac glass partitions and exactly one coral current marker; the same room layout and objects in every shot"
+  },
+  "look": "premium cinematic technology brand film, realistic natural skin and hands, restrained camera movement, 35mm anamorphic character, shallow depth of field, soft film grain, controlled contrast, center-safe composition for later 9:16 crop, no readable text, no captions, no subtitles, no logos, no brands, no watermarks",
+  "audio": {
+    "motif": "three descending notes that remain unresolved until retoma status restores continuity",
+    "bed": "low machine-room hum, sparse piano and low strings, no vocals, no busy midrange",
+    "signature": "one short coral pulse followed by a warm resolved note"
+  },
+  "hooks": [
+    "Procuramos 10 desenvolvedores para tentar quebrar a Retoma.",
+    "Você não perdeu o código. Perdeu o contexto.",
+    "Você conseguiria voltar amanhã sem consultar o README e sem repetir tentativas?"
+  ],
+  "protocol": {
+    "project": "projeto preparado pela Retoma",
+    "sessions": 2,
+    "minimum_interval_hours": 24,
+    "confidential_code_required": false,
+    "experience_record": "GitHub",
+    "participant_limit": 10
+  },
+  "validation_evidence": [
+    "Retomar o trabalho sem consultar o README",
+    "Reduzir o tempo gasto tentando descobrir onde parou",
+    "Evitar repetir tentativas que já falharam",
+    "Gerar contexto operacional para uma IA continuar o trabalho"
+  ],
+  "scenes": [
+    {
+      "purpose": "retorno",
+      "duration_s": 4,
+      "visual": "Wide establishing shot. Lia opens the studio door at night and stops at the threshold; the familiar room feels subtly displaced, monitor glow without legible content, slow dolly inward.",
+      "narration": "Procuramos dez desenvolvedores para tentar quebrar a Retoma."
+    },
+    {
+      "purpose": "reconhecimento sem direção",
+      "duration_s": 4,
+      "visual": "Medium profile of Lia sitting at the desk, recognizing the workspace but hesitating before touching keyboard or mouse; paper-white lamp and coral marker visible, slow lateral track.",
+      "narration": "Um dia depois, você já não sabe onde parou."
+    },
+    {
+      "purpose": "fragmentação",
+      "duration_s": 4,
+      "visual": "Macro inserts in the same room: Lia's hand hovering over keyboard, blurred branching version-control shapes reflected in glass, a deploy indicator represented only by abstract light, tension without alarm graphics.",
+      "narration": "O contexto some. Tentativas se repetem."
+    },
+    {
+      "purpose": "risco",
+      "duration_s": 4,
+      "visual": "Close on Lia's focused face and hand almost pressing a key, then stopping; the single coral current marker is physically out of place on the desk, camera holds in silence.",
+      "narration": "A dúvida pode virar erro."
+    },
+    {
+      "purpose": "conceito obrigatório",
+      "duration_s": 4,
+      "visual": "Extreme close-up of Lia's eyes as the monitor fades nearly black; a thin paper-white reflection remains, absolutely still frame with room for deterministic typography.",
+      "narration": "Você não perdeu o código. Perdeu o contexto."
+    },
+    {
+      "purpose": "comando",
+      "duration_s": 4,
+      "visual": "Over-shoulder view. Lia deliberately types one short command into a clean dark terminal area whose characters are intentionally illegible; the coral marker begins to glow, slow push-in.",
+      "narration": "O teste usa um projeto preparado pela Retoma."
+    },
+    {
+      "purpose": "tarefa",
+      "duration_s": 4,
+      "visual": "In the physical studio, the desk's first modular layer slides gently into alignment in front of Lia, paper-white light tracing its edge, one continuous cinematic shot.",
+      "narration": "Faça uma tarefa na primeira sessão."
+    },
+    {
+      "purpose": "decisões",
+      "duration_s": 4,
+      "visual": "A second layer of translucent mist-lilac glass aligns with the first; Lia examines it instead of passively accepting it, same camera axis and room continuity.",
+      "narration": "Espere vinte e quatro horas."
+    },
+    {
+      "purpose": "evidências",
+      "duration_s": 4,
+      "visual": "Macro of Lia comparing two physical evidence cards with abstract marks, then placing the verified one into the aligned desk system; no readable generated text.",
+      "narration": "Depois, continue sem ajuda e sem repetir tentativas."
+    },
+    {
+      "purpose": "próximo passo",
+      "duration_s": 4,
+      "visual": "The coral current marker travels once along the aligned layers and stops at the next actionable position; Lia's posture settles, rack focus from marker to her face.",
+      "narration": "Sem código confidencial. Registre tudo pelo GitHub."
+    },
+    {
+      "purpose": "continuidade humana",
+      "duration_s": 4,
+      "visual": "Morning begins outside the same studio. Lia works with calm deliberate rhythm, making one verified change; stabilized side tracking shot, no triumphant cliché.",
+      "narration": "Vamos medir retomada, tempo e contexto para uma IA."
+    },
+    {
+      "purpose": "cta e assinatura",
+      "duration_s": 4,
+      "visual": "The same studio becomes quiet and graphic while remaining recognizable; Lia leaves frame, paper-white pool of light and coral marker centered with generous negative space for logo and CTA.",
+      "narration": "São dez vagas. Candidate-se ao Beta dez. Seu projeto lembra. Você continua."
+    }
+  ],
+  "derivatives": {
+    "film": {"duration_s": 48, "formats": ["16:9", "9:16"]},
+    "reels": [30, 15],
+    "stories": [15, 15, 15],
+    "square": true,
+    "language": "pt-BR"
+  },
+  "cta": "Candidate-se ao Beta 10.",
+  "caption_required": true,
+  "thumbnail": "TENTE QUEBRAR A RETOMA"
+}

@@ -1,0 +1,103 @@
+{
+  "campaign_id": "jacob-soul-bastidores",
+  "title": "Jacob Soul — Bastidores da Criação",
+  "episode": {
+    "number": 1,
+    "title": "Ainda Tem Café"
+  },
+  "format": {
+    "aspect_ratio": "16:9",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "music": {
+    "kind": "external",
+    "path": "assets/jacob-soul/audio/ainda-tem-cafe.wav"
+  },
+  "scenes": [
+    {
+      "id": "cold_open_cafe",
+      "kind": "photo_motion",
+      "motion": "push_in",
+      "editorial_duration_s": 10,
+      "photos": [
+        "assets/jacob-soul/photos/cold_open_cafe.jpg"
+      ]
+    },
+    {
+      "id": "jacob_reflection",
+      "kind": "photo_motion",
+      "motion": "pan_left",
+      "editorial_duration_s": 15,
+      "photos": [
+        "assets/jacob-soul/photos/jacob_reflection.jpg"
+      ]
+    },
+    {
+      "id": "first_chords",
+      "kind": "photo_motion",
+      "motion": "push_in",
+      "editorial_duration_s": 18,
+      "photos": [
+        "assets/jacob-soul/photos/first_chords.jpg"
+      ]
+    },
+    {
+      "id": "groove_build",
+      "kind": "photo_motion",
+      "motion": "pan_right",
+      "editorial_duration_s": 20,
+      "photos": [
+        "assets/jacob-soul/photos/groove_build.jpg"
+      ]
+    },
+    {
+      "id": "lyrics_notebook",
+      "kind": "photo_motion",
+      "motion": "ken_burns",
+      "editorial_duration_s": 18,
+      "photos": [
+        "assets/jacob-soul/photos/lyrics_notebook.jpg"
+      ]
+    },
+    {
+      "id": "vocal_search",
+      "kind": "photo_motion",
+      "motion": "push_in",
+      "editorial_duration_s": 18,
+      "photos": [
+        "assets/jacob-soul/photos/vocal_search.jpg"
+      ]
+    },
+    {
+      "id": "layers",
+      "kind": "photo_motion",
+      "motion": "crossfade",
+      "editorial_duration_s": 18,
+      "photos": [
+        "assets/jacob-soul/photos/layers.jpg",
+        "assets/jacob-soul/photos/layers_second.jpg"
+      ]
+    },
+    {
+      "id": "reveal",
+      "kind": "photo_motion",
+      "motion": "push_in",
+      "editorial_duration_s": 30,
+      "photos": [
+        "assets/jacob-soul/photos/reveal.jpg"
+      ]
+    },
+    {
+      "id": "endcard",
+      "kind": "photo_motion",
+      "motion": "crossfade",
+      "editorial_duration_s": 15,
+      "photos": [
+        "assets/jacob-soul/photos/endcard.jpg",
+        "assets/jacob-soul/photos/endcard_second.jpg"
+      ]
+    }
+  ]
+}

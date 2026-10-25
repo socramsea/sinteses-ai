@@ -11,7 +11,12 @@ router = APIRouter(prefix="/jobs", tags=["jobs"])
 
 @router.post("", response_model=JobAccepted, status_code=status.HTTP_202_ACCEPTED)
 def submit(req: JobRequest) -> JobAccepted:
-    job = Job(job_id=req.idempotency_id(), topic=req.topic, lang=req.lang, formats=req.formats)
+    scenes = [scene.model_dump(mode="json") for scene in req.scenes or []] or None
+    job = Job(
+        job_id=req.idempotency_id(), topic=req.topic, lang=req.lang,
+        formats=req.formats, mode=req.mode, scenes=scenes,
+        disclosure=req.disclosure,
+    )
     enqueue(job)                       # idempotente: mesmo payload -> mesmo job
     current = load(job.job_id) or job
     return JobAccepted(job_id=current.job_id, stage=current.stage)
